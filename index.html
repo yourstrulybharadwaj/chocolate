@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Satya 🍫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+:root{
+  --chocolate:#5D4037;
+  --blush:#F8BBD0;
+  --cream:#FFF8E1;
+  --burgundy:#880E4F;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Montserrat',sans-serif;
+  background:radial-gradient(circle at top,var(--cream),#f1e3d3);
+  color:var(--chocolate);
+  overflow:hidden;
+}
+
+/* ---------- SCENE SYSTEM ---------- */
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 20px;
+  opacity:0;
+  transform:scale(1.08);
+  filter:blur(12px);
+  transition:all 1.3s cubic-bezier(.4,0,.2,1);
+}
+
+.scene.active{
+  opacity:1;
+  transform:scale(1);
+  filter:blur(0);
+  z-index:1;
+}
+
+/* ---------- TEXT ---------- */
+h1,h2{
+  font-family:'Great Vibes',cursive;
+}
+
+h1{font-size:3.2rem}
+h2{font-size:2.6rem}
+
+p{
+  max-width:720px;
+  margin:18px auto;
+  font-size:1.05rem;
+  line-height:1.7;
+}
+
+/* ---------- BUTTON ---------- */
+.btn{
+  margin-top:32px;
+  padding:14px 38px;
+  border-radius:50px;
+  border:none;
+  background:linear-gradient(135deg,var(--burgundy),#ad1457);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(136,14,79,.4);
+  animation:heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+}
+
+/* ---------- CINEMATIC OVERLAY ---------- */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#5D4037,#3E2723,#120000);
+  opacity:0;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ---------- BLUSH FLASH ---------- */
+.blush{
+  animation:blushFlash .6s;
+}
+
+@keyframes blushFlash{
+  0%{background:#fff}
+  50%{background:#ffd6e8}
+  100%{background:#fff}
+}
+
+/* ---------- HEART PARTICLES ---------- */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:18px;
+  color:#f48fb1;
+  animation:floatUp 8s linear infinite;
+  opacity:.6;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0)}
+  to{transform:translateY(-110vh)}
+}
+
+/* ---------- RING ---------- */
+.ring{
+  font-size:90px;
+  animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@media(max-width:600px){
+  h1{font-size:2.4rem}
+  h2{font-size:2rem}
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay"></div>
+
+<!-- Floating hearts -->
+<script>
+for(let i=0;i<25;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=6+Math.random()*6+"s";
+  h.innerHTML="❤";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- SCENE 1 -->
+<section class="scene active" id="s1">
+  <div>
+    <h1>Hello, my sweetest Satya 🍫</h1>
+    <p>There’s someone very special I want to share chocolate with today…</p>
+    <button class="btn" onclick="go(2)">Touch if you love chocolate</button>
+  </div>
+</section>
+
+<!-- SCENE 2 -->
+<section class="scene" id="s2">
+  <div>
+    <h2>Why You’re Sweeter Than Chocolate</h2>
+    <p>Chocolate melts at 34°C… just like my heart when I see you.</p>
+    <p>The world has thousands of chocolates, but only one <b>you</b>.</p>
+    <button class="btn" onclick="blush();go(3)">I’m smiling</button>
+  </div>
+</section>
+
+<!-- SCENE 3 -->
+<section class="scene" id="s3">
+  <div>
+    <h2>Our Secret Ingredient</h2>
+    <p>You make everything better.  
+    And maybe chocolate… but definitely you.</p>
+    <p><i>They say chocolate is an aphrodisiac… care to test that theory with me?</i></p>
+    <button class="btn" onclick="blush();go(4)">Keep going</button>
+  </div>
+</section>
+
+<!-- SCENE 4 -->
+<section class="scene" id="s4">
+  <div>
+    <h1>Happy Chocolate Day, My Love 🍓</h1>
+    <p>I don’t need chocolate today…  
+    I just need you wrapped in my arms.</p>
+    <button class="btn" onclick="go(5)">My heart</button>
+  </div>
+</section>
+
+<!-- SCENE 5 -->
+<section class="scene" id="s5">
+  <div>
+    <h2>The Sweetest Truth</h2>
+    <p>Every moment with you feels rich, perfect, and impossible to resist.</p>
+    <p>I’ve been practicing this… and my heart still races.</p>
+    <button class="btn" onclick="go(6)">Tell me</button>
+  </div>
+</section>
+
+<!-- SCENE 6 -->
+<section class="scene" id="s6">
+  <div>
+    <div class="ring">💍</div>
+    <h2>Satya, my love…</h2>
+    <p>Will you be my forever chocolate?</p>
+    <button class="btn" onclick="blush();go(7)">Yes 💖</button>
+  </div>
+</section>
+
+<!-- SCENE 7 -->
+<section class="scene" id="s7">
+  <div>
+    <h1>Our Chocolate-Flavored Forever</h1>
+    <p>Every day with you is a new flavor I can’t wait to discover.</p>
+    <p><b>P.S.</b> I saved the best chocolate for when we’re alone tonight… 🍫😉</p>
+    <p style="margin-top:30px;font-size:.9rem">— Always yours, Bharadwaj</p>
+  </div>
+</section>
+
+<script>
+let current=1;
+function go(n){
+  const o=document.getElementById("overlay");
+  gsap.to(o,{opacity:1,duration:.6});
+  setTimeout(()=>{
+    document.getElementById("s"+current).classList.remove("active");
+    document.getElementById("s"+n).classList.add("active");
+    current=n;
+    gsap.to(o,{opacity:0,duration:.8});
+  },600);
+}
+function blush(){
+  document.body.classList.add("blush");
+  setTimeout(()=>document.body.classList.remove("blush"),600);
+}
+</script>
+
+</body>
+</html>
